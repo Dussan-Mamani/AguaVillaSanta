@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agua VillaSanta Bolivia</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{--p:#0a6ebd;--p2:#0ea5c9;--dk:#08254a;--bg:#eef5fb;--card:#fff;--tx:#17324d;--mut:#6b7f95;--ok:#12a36b;--wa:#f2a20c;--er:#e0463b;--bd:#dbe7f2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+button,input,select{font:inherit}
+.hidden{display:none!important}
+/* LOGIN */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#08254a,#0a6ebd 55%,#0ea5c9);position:relative;overflow:hidden;padding:20px}
+#login::before,#login::after{content:"";position:absolute;width:900px;height:900px;border-radius:42%;background:rgba(255,255,255,.07);left:-250px;bottom:-640px;animation:w 14s linear infinite}
+#login::after{left:auto;right:-300px;bottom:-690px;animation-duration:20s;background:rgba(255,255,255,.05)}
+@keyframes w{to{transform:rotate(360deg)}}
+.lbox{position:relative;z-index:2;background:#fff;border-radius:22px;width:100%;max-width:410px;padding:38px 34px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.drop{width:46px;height:46px;border-radius:50% 50% 50% 8%;transform:rotate(-45deg);background:linear-gradient(135deg,var(--p2),var(--p));display:grid;place-items:center;box-shadow:0 6px 16px rgba(10,110,189,.4)}
+.drop span{transform:rotate(45deg);font-size:20px}
+.logo b{font-size:23px;color:var(--dk);letter-spacing:.3px}.logo small{display:block;color:var(--mut);font-size:12px}
+.lbox h2{margin:22px 0 4px;font-size:20px}.lbox p.s{color:var(--mut);font-size:14px;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx);outline:none;transition:.2s}
+input:focus,select:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(14,165,201,.18)}
+.btn{border:0;cursor:pointer;padding:10px 18px;border-radius:10px;font-weight:600;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 6px 14px rgba(10,110,189,.3)}
+.btn-p:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn-g{background:#e6eef7;color:var(--dk)}.btn-g:hover{background:#d7e5f3}
+.btn-w{width:100%;justify-content:center;margin-top:20px;padding:13px}
+.hint{margin-top:16px;font-size:12px;color:var(--mut);background:#f3f8fd;border-radius:10px;padding:10px;line-height:1.6}
+.err{color:var(--er);font-size:13px;margin-top:10px;min-height:16px}
+/* LAYOUT */
+#app{display:flex;min-height:100vh}
+aside{width:250px;background:linear-gradient(180deg,#08254a,#0b3a73);color:#cfe3f7;padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+aside .logo b{color:#fff;font-size:20px}aside .logo small{color:#8fb4d9}aside .logo{margin:0 6px 26px}
+nav button{width:100%;text-align:left;background:none;border:0;color:inherit;padding:12px 14px;border-radius:12px;cursor:pointer;display:flex;gap:12px;align-items:center;font-size:14.5px;margin-bottom:4px;transition:.2s}
+nav button:hover{background:rgba(255,255,255,.08)}
+nav button.on{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.who{margin-top:auto;background:rgba(255,255,255,.08);border-radius:14px;padding:12px;font-size:13px}
+.who b{display:block;color:#fff}.who button{margin-top:10px;width:100%;background:rgba(255,255,255,.15);color:#fff}
+main{flex:1;padding:26px 30px;min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+header.top h1{font-size:25px;color:var(--dk)}header.top p{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(10,60,110,.07)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:18px}
+.kpi{display:flex;gap:14px;align-items:center}
+.kpi .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#e4f2fc}
+.kpi h3{font-size:26px;color:var(--dk)}.kpi span{color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px}
+.card h4{margin-bottom:14px;color:var(--dk)}
+.bars{display:flex;align-items:flex-end;gap:22px;height:210px;padding-top:10px;border-bottom:2px solid var(--bd)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mut)}
+.bar i{width:100%;max-width:62px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,var(--p2),var(--p));transition:height .8s;display:block}
+.bar em{font-style:normal;font-weight:700;color:var(--dk);margin-bottom:4px}
+.lbls{display:flex;gap:22px;margin-top:8px;font-size:12px;color:var(--mut);text-align:center}.lbls div{flex:1}
+.hrow{margin-bottom:14px;font-size:13px}.hrow div.t{display:flex;justify-content:space-between;margin-bottom:5px}
+.track{height:10px;border-radius:9px;background:#e6eef7;overflow:hidden}.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--p),var(--p2))}
+/* TABLE */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools input{max-width:320px}.tools select{max-width:190px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:12px;background:#f0f6fc;color:var(--dk);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{padding:12px;border-bottom:1px solid var(--bd);white-space:nowrap}
+tr:hover td{background:#f8fbfe}
+.bdg{padding:4px 11px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block}
+.b-ok{background:#d9f5e9;color:#0b7a50}.b-wa{background:#fdf0cf;color:#9a6700}.b-er{background:#fbe1de;color:#b3261e}.b-in{background:#dcecfb;color:#0a5a9c}
+.ab{border:0;cursor:pointer;width:34px;height:34px;border-radius:9px;font-size:15px;margin-right:4px;transition:.2s}
+.ab.e{background:#dcecfb}.ab.d{background:#fbe1de}.ab:hover{transform:scale(1.12)}
+.mini{width:110px;display:inline-block;vertical-align:middle;margin-right:8px}
+.empty{text-align:center;color:var(--mut);padding:30px}
+/* MODAL / TOAST */
+.ov{position:fixed;inset:0;background:rgba(8,37,74,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;backdrop-filter:blur(3px)}
+.modal{background:#fff;border-radius:20px;padding:26px;width:100%;max-width:520px;max-height:92vh;overflow:auto;animation:pop .25s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.modal h3{margin-bottom:6px;color:var(--dk)}.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fg .full{grid-column:1/-1}
+.mf{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+#toast{position:fixed;right:22px;bottom:22px;background:var(--dk);color:#fff;padding:13px 20px;border-radius:12px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.3s;transform:translateY(90px);opacity:0}
+#toast.show{transform:none;opacity:1}
+@media(max-width:900px){aside{display:none}.grid2{grid-template-columns:1fr}main{padding:18px}.mnav{display:flex!important}}
+.mnav{display:none;gap:6px;overflow-x:auto;margin-bottom:14px}.mnav button{border:0;padding:9px 14px;border-radius:20px;background:#dcecfb;color:var(--dk);white-space:nowrap;cursor:pointer}.mnav button.on{background:var(--p);color:#fff}
+@media print{aside,.tools,.mnav,.no-print,.ab{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->c
+<section id="login">
+  <form class="lbox" id="lf" autocomplete="off">
+    <div class="logo"><div class="drop"><span>💧</span></div><div><b>VillaSanta</b><small>Agua · Bolivia</small></div></div>
+    <h2>Bienvenido 👋</h2><p class="s">Ingresa para gestionar la producción de agua potable envasada.</p>
+    <label>Usuario</label><input id="lu" placeholder="Ej. admin" required>
+    <label>Contraseña</label><input id="lp" type="password" placeholder="••••••••" required>
+    <div class="err" id="le"></div>
+    <button class="btn btn-p btn-w" type="submit">Ingresar al sistema</button>
+    <div class="hint"><b>Cuentas de prueba</b><br>admin / admin123 · supervisor / super123 · operador / oper123</div>
+  </form>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <aside>
+    <div class="logo"><div class="drop"><span>💧</span></div><div><b>VillaSanta</b><small>Agua . Bolivia</small></div></div>
+    <nav id="nav"></nav>
+    <div class="who"><b id="wn"></b><span id="wr"></span><button class="btn" id="out">Cerrar sesión</button></div>
+  </aside>
+  <main>
+    <div class="mnav" id="mnav"></div>
+    <header class="top"><div><h1 id="pt"></h1><p id="ps"></p></div><div id="pa" class="no-print"></div></header>
+    <div id="view"></div>
+  </main>
+</div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const PROD=['Agua 500 ml','Agua 600 ml','Agua 2 L','Bidón 20 L'];
+const LIN=['Línea 1','Línea 2','Línea 3'];
+const EST=['Planificada','En proceso','Completada','Pausada'];
+const M={
+ ordenes:{t:'Órdenes de producción',s:'Planifica y da seguimiento a cada orden de envasado.',ic:'🏭',pre:'OP',
+  f:[{k:'codigo',l:'Código'},{k:'producto',l:'Producto',o:PROD},{k:'linea',l:'Línea',o:LIN},{k:'turno',l:'Turno',o:['Mañana','Tarde','Noche']},{k:'meta',l:'Meta (unid.)',n:1},{k:'prod',l:'Producido',n:1},{k:'fecha',l:'Fecha',d:1},{k:'estado',l:'Estado',o:EST}],
+  seed:[['OP-001','Agua 500 ml','Línea 1','Mañana',12000,12000,'2026-11-24','Completada'],['OP-002','Agua 2 L','Línea 2','Tarde',6000,4200,'2026-11-30','En proceso'],['OP-003','Bidón 20 L','Línea 3','Mañana',800,800,'2026-11-28','Completada'],['OP-004','Agua 600 ml','Línea 1','Noche',9000,2700,'2026-12-01','En proceso'],['OP-005','Agua 500 ml','Línea 2','Mañana',15000,0,'2026-12-03','Planificada'],['OP-006','Agua 2 L','Línea 3','Tarde',5000,1500,'2026-12-01','Pausada']]},
+ calidad:{t:'Control de calidad',s:'Registro de análisis fisicoquímicos y microbiológicos por lote.',ic:'📦',pre:'LT',
+  f:[{k:'lote',l:'Lote'},{k:'producto',l:'Producto',o:PROD},{k:'ph',l:'pH',n:1,st:.1},{k:'cloro',l:'Cloro (mg/L)',n:1,st:.01},{k:'turb',l:'Turbidez (NTU)',n:1,st:.1},{k:'fecha',l:'Fecha',d:1},{k:'resp',l:'Analista'},{k:'estado',l:'Resultado',o:['Aprobado','Observado','Rechazado']}],
+  seed:[['LT-2611-A','Agua 500 ml',7.2,0.1,0.3,'2026-11-24','M. Quispe','Aprobado'],['LT-2611-B','Agua 2 L',7.0,0.2,0.4,'2026-11-30','R. Mamani','Aprobado'],['LT-2612-A','Bidón 20 L',6.4,0.1,1.2,'2026-12-01','M. Quispe','Observado'],['LT-2612-B','Agua 600 ml',7.4,0.1,0.2,'2026-12-01','R. Mamani','Aprobado'],['LT-2612-C','Agua 2 L',8.9,0.4,2.8,'2026-12-02','M. Quispe','Rechazado']]},
+ inventario:{t:'Inventario de insumos',s:'Control de preformas, tapas, etiquetas y reactivos.',ic:'📦',pre:'IN',
+  f:[{k:'item',l:'Insumo'},{k:'cat',l:'Categoría',o:['Envases','Tapas','Etiquetas','Químicos','Embalaje']},{k:'stock',l:'Stock actual',n:1},{k:'min',l:'Stock mínimo',n:1},{k:'unid',l:'Unidad',o:['Unidades','Kg','Litros','Rollos']},{k:'prov',l:'Proveedor'}],
+  seed:[['Preforma PET 500 ml','Envases',42000,20000,'Unidades','PlastiBol'],['Tapa azul 28 mm','Tapas',38000,25000,'Unidades','PlastiBol'],['Etiqueta 500 ml','Etiquetas',9000,15000,'Unidades','GráficaAndina'],['Hipoclorito de sodio','Químicos',180,100,'Litros','QuimiLaPaz'],['Film termocontraíble','Embalaje',12,20,'Rollos','EmpaqueSur'],['Bidón PET 20 L','Envases',650,300,'Unidades','PlastiBol']]},
+ equipos:{t:'Líneas y equipos',s:'Estado operativo y mantenimiento de la maquinaria.',ic:'⚙️',pre:'EQ',
+  f:[{k:'equipo',l:'Equipo'},{k:'linea',l:'Línea',o:LIN},{k:'cap',l:'Capacidad (u/h)',n:1},{k:'mant',l:'Último mant.',d:1},{k:'estado',l:'Estado',o:['Operativo','En mantenimiento','Fuera de servicio']}],
+  seed:[['Sopladora PET','Línea 1',6000,'2026-10-15','Operativo'],['Llenadora rotativa','Línea 1',6000,'2026-10-15','Operativo'],['Llenadora 2 L','Línea 2',3000,'2026-11-02','Operativo'],['Etiquetadora','Línea 2',4500,'2026-09-20','En mantenimiento'],['Llenadora bidones','Línea 3',400,'2026-08-30','Fuera de servicio']]},
+ usuarios:{t:'Usuarios',s:'Gestión de accesos y roles del sistema.',ic:'👥',pre:'US',adm:1,
+  f:[{k:'user',l:'Usuario'},{k:'nombre',l:'Nombre completo'},{k:'rol',l:'Rol',o:['Administrador','Supervisor','Operador']},{k:'estado',l:'Estado',o:['Activo','Inactivo']}],
+  seed:[['admin','Dussan','Administrador','Activo'],['supervisor','Carlos','Supervisor','Activo'],['operador','Juan','Operador','Activo'],['m.quispe','María Quispe','Supervisor','Inactivo']]}
+};
+const USERS={admin:['admin123','Dussan','Administrador'],supervisor:['super123','Carlos','Supervisor'],operador:['oper123','Juan','Operador']};
+let DB={},cur='dash',me=null;
+function load(){try{DB=JSON.parse(localStorage.getItem('aq_db')||'null')}catch(e){DB=null}
+ if(!DB){DB={};for(const k in M)DB[k]=M[k].seed.map((r,i)=>{const o={id:i+1};M[k].f.forEach((f,j)=>o[f.k]=r[j]);return o})}}
+function save(){try{localStorage.setItem('aq_db',JSON.stringify(DB))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+const fmt=n=>Number(n).toLocaleString('es-BO');
+function badge(v){const g={Completada:'ok',Aprobado:'ok',Operativo:'ok',Activo:'ok','En proceso':'in',Planificada:'in','En mantenimiento':'wa',Pausada:'wa',Observado:'wa',Rechazado:'er','Fuera de servicio':'er',Inactivo:'er'}[v]||'in';return `<span class="bdg b-${g}">${v}</span>`}
+/* LOGIN */
+$('#lf').onsubmit=e=>{e.preventDefault();const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value,r=USERS[u];
+ if(r&&r[0]===p){me={u,n:r[1],r:r[2]};try{sessionStorage.setItem('aq_me',JSON.stringify(me))}catch(x){}start()}else $('#le').textContent='Usuario o contraseña incorrectos.'};
+$('#out').onclick=()=>{try{sessionStorage.removeItem('aq_me')}catch(x){}location.reload()};
+function start(){load();$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#wn').textContent=me.n;$('#wr').textContent=me.r;
+ const items=[['dash','📊','Panel general'],...Object.keys(M).filter(k=>!(M[k].adm&&me.r!=='Administrador')).map(k=>[k,M[k].ic,M[k].t]),['rep','📄','Reportes']];
+ $('#nav').innerHTML=items.map(i=>`<button data-k="${i[0]}">${i[1]} ${i[2]}</button>`).join('');
+ $('#mnav').innerHTML=items.map(i=>`<button data-k="${i[0]}">${i[1]}</button>`).join('');
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(b.dataset.k));go('dash')}
+function go(k){cur=k;document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#pa').innerHTML='';
+ if(k==='dash')dash();else if(k==='rep')rep();else tbl(k)}
+/* DASHBOARD */
+function dash(){const o=DB.ordenes,tp=o.reduce((a,x)=>a+ +x.prod,0),tm=o.reduce((a,x)=>a+ +x.meta,0),q=DB.calidad,ap=q.filter(x=>x.estado==='Aprobado').length,low=DB.inventario.filter(x=>+x.stock<+x.min);
+ $('#pt').textContent='Panel general';$('#ps').textContent='Resumen de producción · '+new Date().toLocaleDateString('es-BO',{dateStyle:'full'});
+ const byP=PROD.map(p=>o.filter(x=>x.producto===p).reduce((a,x)=>a+ +x.prod,0)),mx=Math.max(...byP,1);
+ const st=EST.map(s=>[s,o.filter(x=>x.estado===s).length]);
+ $('#view').innerHTML=`<div class="kpis">
+ <div class="card kpi"><div class="ic">🏭</div><div><h3>${o.length}</h3><span>Órdenes totales</span></div></div>
+ <div class="card kpi"><div class="ic">💧</div><div><h3>${fmt(tp)}</h3><span>Unidades producidas</span></div></div>
+ <div class="card kpi"><div class="ic">🎯</div><div><h3>${tm?Math.round(tp/tm*100):0}%</h3><span>Cumplimiento de meta</span></div></div>
+ <div class="card kpi"><div class="ic">✅</div><div><h3>${q.length?Math.round(ap/q.length*100):0}%</h3><span>Lotes aprobados</span></div></div>
+ <div class="card kpi"><div class="ic">⚠️</div><div><h3>${low.length}</h3><span>Insumos bajo mínimo</span></div></div></div>
+ <div class="grid2"><div class="card"><h4>Producción por producto (unidades)</h4>
+ <div class="bars">${byP.map(v=>`<div class="bar"><em>${fmt(v)}</em><i style="height:${v/mx*88}%"></i></div>`).join('')}</div>
+ <div class="lbls">${PROD.map(p=>`<div>${p}</div>`).join('')}</div></div>
+ <div class="card"><h4>Órdenes por estado</h4>${st.map(s=>`<div class="hrow"><div class="t"><span>${s[0]}</span><b>${s[1]}</b></div><div class="track"><i style="width:${o.length?s[1]/o.length*100:0}%"></i></div></div>`).join('')}
+ <h4 style="margin-top:22px">Alertas de stock</h4>${low.length?low.map(x=>`<p style="font-size:13px;margin-bottom:6px">⚠️ <b>${x.item}</b>: ${fmt(x.stock)} / mín. ${fmt(x.min)}</p>`).join(''):'<p class="empty">Sin alertas 🎉</p>'}</div></div>
+ <div class="card"><h4>Últimas órdenes</h4><div class="tw"><table><tr><th>Código</th><th>Producto</th><th>Línea</th><th>Avance</th><th>Estado</th></tr>
+ ${o.slice(-5).reverse().map(x=>`<tr><td><b>${x.codigo}</b></td><td>${x.producto}</td><td>${x.linea}</td><td>${prog(x)}</td><td>${badge(x.estado)}</td></tr>`).join('')}</table></div></div>`}
+const prog=x=>{const p=x.meta?Math.min(100,Math.round(x.prod/x.meta*100)):0;return `<span class="track mini"><i style="width:${p}%"></i></span>${p}%`};
+/* CRUD */
+function pdf(k) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const m = M[k], d = DB[k];
+
+  // Título del reporte
+  doc.setFontSize(14);
+  doc.text(m.t || k.toUpperCase(), 14, 15);
+
+  // Encabezados y filas usando tu misma estructura M[k].f y DB[k]
+  const headers = [m.f.map(f => f.l || f.k)];
+  const body = d.map(r => m.f.map(f => f.n ? fmt(r[f.k]) : (r[f.k] ?? '')));
+
+  doc.autoTable({
+    head: headers,
+    body: body,
+    startY: 22,
+    styles: { fontSize: 9 },
+    headStyles: { fillColor: [41, 128, 185] }
+  });
+
+  doc.save(`${m.t || k}.pdf`); 
+}
+function tbl(k,q='',fl=''){const m=M[k],d=DB[k];$('#pt').textContent=m.t;$('#ps').textContent=m.s;
+ $('#pa').innerHTML=`<button class="btn btn-p" id="nw">＋ Nuevo registro</button>`;$('#nw').onclick=()=>form(k);
+ const sf=m.f.find(f=>f.k==='estado'),rows=d.filter(r=>JSON.stringify(Object.values(r)).toLowerCase().includes(q.toLowerCase())&&(!fl||r.estado===fl));
+ $('#view').innerHTML=`<div class="card"><div class="tools"><input id="sq" placeholder="🔍 Buscar..." value="${q}"><select id="sf"><option value="">Todos los estados</option>${sf.o.map(o=>`<option ${o===fl?'selected':''}>${o}</option>`).join('')}</select>
+ <button class="btn btn-g" id="ex">⬇ Exportar PDF</button></div><div class="tw"><table><tr>${m.f.map(f=>`<th>${f.l}</th>`).join('')}${k==='ordenes'?'<th>Avance</th>':''}<th>Acciones</th></tr>
+ ${rows.map(r=>`<tr>${m.f.map(f=>`<td>${f.k==='estado'?badge(r[f.k]):f.n?fmt(r[f.k]):r[f.k]}</td>`).join('')}${k==='ordenes'?`<td>${prog(r)}</td>`:''}<td><button class="ab e" title="Editar" data-e="${r.id}">Edit</button><button class="ab d" title="Eliminar" data-d="${r.id}">Elim</button></td></tr>`).join('')||`<tr><td class="empty" colspan="12">Sin registros</td></tr>`}</table></div></div>`;
+ $('#sq').oninput=e=>{tbl(k,e.target.value,$('#sf').value);const i=$('#sq');i.focus();i.setSelectionRange(99,99)};$('#sf').onchange=e=>tbl(k,$('#sq').value,e.target.value);
+ $('#ex').onclick=()=>pdf(k);
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>form(k,+b.dataset.e));document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>del(k,+b.dataset.d))}
+function modal(h){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="modal">${h}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
+function form(k,id){const m=M[k],r=id?DB[k].find(x=>x.id===id):{};
+ const o=modal(`<h3>${id?'Editar':'Nuevo'} registro</h3><p style="color:var(--mut);font-size:13px">${m.t}</p><form><div class="fg">${m.f.map(f=>{const v=r[f.k]??(f.o?f.o[0]:f.d?new Date().toISOString().slice(0,10):f.k==='codigo'||f.k==='lote'?m.pre+'-'+String(DB[k].length+1).padStart(3,'0'):'');
+  return `<div><label>${f.l}</label>${f.o?`<select name="${f.k}">${f.o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`:`<input name="${f.k}" value="${v}" ${f.n?`type="number" min="0" step="${f.st||1}"`:f.d?'type="date"':''} required>`}</div>`}).join('')}</div>
+ <div class="mf"><button type="button" class="btn btn-g" id="cn">Cancelar</button><button class="btn btn-p">💾 Guardar</button></div></form>`);
+ $('#cn').onclick=()=>o.remove();
+ o.querySelector('form').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),n={};m.f.forEach(f=>n[f.k]=f.n?+fd.get(f.k):fd.get(f.k));
+  if(id)Object.assign(r,n);else DB[k].push({id:Date.now(),...n});save();o.remove();tbl(k);toast(id?'✅ Registro actualizado':'✅ Registro creado')}}
+function del(k,id){const o=modal(`<h3>¿Eliminar registro?</h3><p style="margin-top:8px;color:var(--mut)">Esta acción no se puede deshacer.</p><div class="mf"><button class="btn btn-g" id="c2">Cancelar</button><button class="btn btn-p" style="background:var(--er)" id="ok">Sí, eliminar</button></div>`);
+ $('#c2').onclick=()=>o.remove();$('#ok').onclick=()=>{DB[k]=DB[k].filter(x=>x.id!==id);save();o.remove();tbl(k);toast('🗑️ Registro eliminado')}}
+function csv(k){const m=M[k],t=[m.f.map(f=>f.l).join(';'),...DB[k].map(r=>m.f.map(f=>r[f.k]).join(';'))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=k+'.csv';a.click();toast('⬇ Archivo exportado')}
+/* REPORTES */
+function rep(){$('#pt').textContent='Reportes';$('#ps').textContent='Exporta o imprime la información de producción.';
+ $('#pa').innerHTML='<button class="btn btn-p" onclick="print()">🖨️ Imprimir</button>';
+ const o=DB.ordenes,tp=o.reduce((a,x)=>a+ +x.prod,0);
+ $('#view').innerHTML=`<div class="card"><h4>Resumen ejecutivo</h4><p style="line-height:1.8">Se registran <b>${o.length}</b> órdenes con <b>${fmt(tp)}</b> unidades envasadas. Hay <b>${DB.calidad.filter(x=>x.estado!=='Aprobado').length}</b> lote(s) con observación o rechazo y <b>${DB.inventario.filter(x=>+x.stock<+x.min).length}</b> insumo(s) bajo el stock mínimo.</p></div>
+ <div class="kpis" style="margin-top:16px">${Object.keys(M).map(k=>`<div class="card kpi"><div class="ic">${M[k].ic}</div><div><b>${M[k].t}</b><br><button class="btn btn-g no-print" style="margin-top:8px;padding:6px 12px" onclick="pdf('${k}')">⬇ PDF</button></div></div>`).join('')}</div>`}
+try{const s=sessionStorage.getItem('aq_me');if(s){me=JSON.parse(s);start()}}catch(e){}
+</script>
+</body>
+</html>
